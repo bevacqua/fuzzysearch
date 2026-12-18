@@ -24,3 +24,11 @@ test('fuzzysearch should match expectations', function (t) {
 
   t.end();
 });
+
+test('a supplementary character must match as a single code point', function (t) {
+  t.equal(fuzzysearch('🐀', '😀🀀'), false);
+  t.equal(fuzzysearch('🐀', '😀🐀'), true);
+  t.equal(fuzzysearch('a🐀b', 'a-🐀-b'), true);
+  t.equal(fuzzysearch('🐀🐀', '🐀😀🀀'), false);
+  t.end();
+});
